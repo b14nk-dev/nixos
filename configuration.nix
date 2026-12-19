@@ -34,6 +34,36 @@
     alsa.support32Bit = true;
   };
 
+  services.keyd = {
+   enable = true;
+   keyboards.default = {
+    ids = ["*"];
+
+    settings = {
+	main = {
+	capslock = "overload(navigation, esc)";
+	esc = "capslock";
+
+	leftcontrol = "layer(alt)";
+	leftalt = "layer(control)";
+	leftmeta = "layer(super)";
+	};
+	"super:M" = {
+	c = "C-insert";
+	v = "S-insert";
+	x = "C-x";
+	a = "C-a";
+	};
+	navigation = {
+	h = "left";
+	j = "down";
+	k = "up";
+	l = "right";
+	};
+    };
+   };
+  };
+
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.b14nk = {

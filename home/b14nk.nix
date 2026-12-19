@@ -13,8 +13,8 @@
 
    desktop = "${config.home.homeDirectory}/Desktop";
    documents = "${config.home.homeDirectory}/Documents";
-   downloads = "${config.home.homeDirectory}/Downloads";
-   musics = "${config.home.homeDirectory}/Music";
+   download = "${config.home.homeDirectory}/Downloads";
+   music = "${config.home.homeDirectory}/Music";
    pictures = "${config.home.homeDirectory}/Pictures";
    videos = "${config.home.homeDirectory}/Videos";
    templates = "${config.home.homeDirectory}/Templates";

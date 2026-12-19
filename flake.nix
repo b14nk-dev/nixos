@@ -4,7 +4,7 @@
 		nixpkgs.url = "github:NixOS/nixpkgs";
 
 		home-manager = {
-			url = "github:nix-community/home-manager/release-26.11";
+			url = "github:nix-community/home-manager";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};
