@@ -6,5 +6,6 @@
     ./waybar.nix
     ./mako.nix
     ./thunar.nix
+    ./hyprlock.nix
   ];
 }
