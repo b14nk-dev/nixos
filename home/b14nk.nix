@@ -16,5 +16,7 @@
 	programs.home-manager.enable = true;
 
 	home.file.".p10k.zsh".source = ./p10k.zsh;
-
+	home.sessionPath = [
+		"$HOME/.local/bin"
+	];
 }
