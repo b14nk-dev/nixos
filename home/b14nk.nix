@@ -51,6 +51,14 @@
 			setopt INTERACTIVE_COMMENTS
 
 			[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+			push() {
+				if [[ -z "$1" ]]; then
+					echo "Usage: push \"commit message\""
+					return 1
+				fi
+				git add . && git commit -m "$1" && git push 
+			}
 			'';
 		plugins = [
 		{
