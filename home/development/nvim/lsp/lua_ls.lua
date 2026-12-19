@@ -86,16 +86,17 @@ return {
 	---@type lspconfig.settings.lua_ls
 	settings = {
 		Lua = {
+			runtime = {
+				version = "LuaJIT",
+			},
 			codeLens = { enable = false },
 			hint = { enable = true, semicolon = "Disable" },
-			diagnostics = {
-				globals = { "vim" },
-			},
 			workspace = {
 				-- library = vim.api.nvim_get_runtime_file("", true),
 				library = {
 					vim.env.VIMRUNTIME,
 					vim.fn.stdpath("config"),
+					"/run/current-system/sw/share/hypr/stubs",
 				},
 				checkThirdParty = false,
 			},

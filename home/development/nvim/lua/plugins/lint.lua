@@ -20,6 +20,20 @@ lint.linters_by_ft = {
 	nix = { "statix", "deadnix" },
 }
 
+lint.linters.luacheck.args = {
+	"--formatter",
+	"plain",
+	"--codes",
+	"--ranges",
+	"--std",
+	"luajit",
+	"--read-globals",
+	"vim",
+	"hl",
+	"--",
+	"-",
+}
+
 -- Run after the formatter and after the file has reached disk.  This keeps
 -- file-based linters (clippy, eslint, markdownlint, etc.) from repeatedly
 -- scanning stale or unsaved contents whenever Insert mode is left.

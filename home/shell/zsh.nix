@@ -25,6 +25,8 @@
     };
 
     shellAliases = {
+      ls = "ls -l";
+      lsa = "la -la";
       ll = "ls -lah";
       la = "ls -A";
       ".." = "cd ..";
@@ -37,7 +39,7 @@
     initContent = ''
       setopt AUTO_CD
       setopt INTERACTIVE_COMMENTS
-      
+
       export NVM_DIR="$HOME/.nvm"
 
       [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"

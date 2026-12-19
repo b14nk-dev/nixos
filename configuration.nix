@@ -2,13 +2,18 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   programs.nix-ld.enable = true;
 
@@ -24,7 +29,6 @@
   # Set your time zone.
   time.timeZone = "Asia/Kolkata";
 
-
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
@@ -37,60 +41,57 @@
   };
 
   services.keyd = {
-   enable = true;
-   keyboards.default = {
-    ids = ["*"];
+    enable = true;
+    keyboards.default = {
+      ids = [ "*" ];
 
-    settings = {
-	main = {
-	capslock = "overload(navigation, esc)";
-	esc = "capslock";
+      settings = {
+        main = {
+          capslock = "overload(navigation, esc)";
+          esc = "capslock";
 
-	leftcontrol = "layer(alt)";
-	leftalt = "layer(control)";
-	leftmeta = "layer(super)";
-	};
-	"super:M" = {
-	c = "C-insert";
-	v = "S-insert";
-	x = "C-x";
-	a = "C-a";
-	};
-	navigation = {
-	h = "left";
-	j = "down";
-	k = "up";
-	l = "right";
-	};
+          leftcontrol = "layer(alt)";
+          leftalt = "layer(control)";
+          leftmeta = "layer(meta)";
+        };
+        navigation = {
+          h = "left";
+          j = "down";
+          k = "up";
+          l = "right";
+        };
+      };
     };
-   };
   };
 
   nix.gc = {
-   automatic = true;
-   dates = "weekly";
-   options = "--delete-older-than 30d";
-   persistent = true;
-   randomizedDelaySec = "30min";
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+    persistent = true;
+    randomizedDelaySec = "30min";
   };
 
   nix.optimise = {
-   automatic = true;
-   dates = ["weekly"];
+    automatic = true;
+    dates = [ "weekly" ];
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.b14nk = {
     isNormalUser = true;
-    extraGroups = [ "wheel"  "networkmanager" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+    ]; # Enable ‘sudo’ for the user.
     shell = pkgs.zsh;
   };
 
   programs.zsh.enable = true;
 
   nix.settings.experimental-features = [
-  "nix-command"
-  "flakes"
+    "nix-command"
+    "flakes"
   ];
 
   hardware.graphics.enable = true;
@@ -188,4 +189,3 @@
   system.stateVersion = "26.11"; # Did you read the comment?
 
 }
-

@@ -19,9 +19,9 @@ hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
 
 -- Workspace switching
 for i = 1, 10 do
-    local key = i % 10
-    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+	local key = i % 10
+	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Move windows with mouse
@@ -39,8 +39,55 @@ hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exit())
 
 -- Special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 -- Clipboard history
-hl.bind(mainMod .. " + SHIFT + V",
-    hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | cliphist decode | wl-copy"))
+
+local terminal_classes = {
+	foot = true,
+	kitty = true,
+	Alacritty = true,
+	["org.gnome.Terminal"] = true,
+}
+
+-- If you later use another terminal, add its window class to  terminal_classes . You can find the class with:
+-- sh command
+-- hyprctl activewindow | grep class
+
+local function is_terminal()
+	local w = hl.get_active_window()
+	return w ~= nil and terminal_classes[w.class] == true
+end
+
+local function send(mods, key)
+	hl.dispatch(hl.dsp.send_shortcut({ mods = mods, key = key }))
+end
+
+hl.bind(mainMod .. " + C", function()
+	if is_terminal() then
+		send("CTRL SHIFT", "c")
+	else
+		send("CTRL", "c")
+	end
+end)
+
+hl.bind(mainMod .. " + V", function()
+	if is_terminal() then
+		send("CTRL SHIFT", "v")
+	else
+		send("CTRL", "v")
+	end
+end)
+
+hl.bind(mainMod .. " + X", function()
+	if not is_terminal() then
+		send("CTRL", "x")
+	end
+end)
+
+hl.bind(mainMod .. " + A", function()
+	if not is_terminal() then
+		send("CTRL", "a")
+	end
+end)
