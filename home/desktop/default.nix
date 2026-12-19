@@ -8,5 +8,7 @@
     ./thunar.nix
     ./hyprlock.nix
     ./hypridle.nix
+    ./utilites.nix
+    ./hyprland
   ];
 }
