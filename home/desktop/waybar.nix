@@ -48,8 +48,8 @@
 
 				pulseaudio = {
 					format = " {volume}%";
-					format-muted = ""
-						on-click="pavucontrol";
+					format-muted = "";
+					on-click="pavucontrol";
 				};
 
 				battery = {
@@ -68,7 +68,7 @@
 		style = ''
 			* {
 				font-family: "JetBrainsMono Nerd Font";
-				font-size: 11px;
+				font-size: 14px;
 				border: none;
 				border-radius: 0;
 				min-height: 0;
