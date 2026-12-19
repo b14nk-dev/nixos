@@ -140,7 +140,6 @@
     wl-clipboard
     brightnessctl
     playerctl
-    neovim
     github-cli
     bubblewrap
   ];

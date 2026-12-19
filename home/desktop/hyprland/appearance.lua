@@ -15,7 +15,7 @@ hl.config({
             inactive_border = "rgba(595959aa)",
         },
 
-        resize_on_border = false,
+        resize_on_border = true,
         allow_tearing = false,
         layout = "dwindle",
     },
@@ -34,7 +34,7 @@ hl.config({
         },
 
         blur = {
-            enabled = true,
+            enabled = false,
             size = 3,
             passes = 1,
             vibrancy = 0.1696,
