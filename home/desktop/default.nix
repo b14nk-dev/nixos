@@ -7,5 +7,6 @@
     ./mako.nix
     ./thunar.nix
     ./hyprlock.nix
+    ./hypridle.nix
   ];
 }
