@@ -64,6 +64,18 @@
    };
   };
 
+  nix.gc = {
+   automatic = true;
+   dates = "weekly";
+   options = "--delete-older-than 30d";
+   persistent = true;
+   randomizedDelaySec = "30min";
+  };
+
+  nix.optimise = {
+   automatic = true;
+   dates = ["weekly"];
+  };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.b14nk = {
