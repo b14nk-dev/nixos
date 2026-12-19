@@ -49,7 +49,16 @@
 		initContent = ''
 			setopt AUTO_CD
 			setopt INTERACTIVE_COMMENTS
+
+			[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 			'';
+		plugins = [
+		{
+			name = "powerlevel10k";
+			src = pkgs.zsh-powerlevel10k;
+			file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
+		}
+		];
 	};
 
 	programs.git = {
@@ -85,7 +94,7 @@
 		settings = {
 			main = {
 				font = "JetBrainsMono Nerd Font:size=10";
-				pad = "10x10";
+				pad = "8x8";
 				dpi-aware = "yes";
 			};
 
@@ -94,29 +103,39 @@
 			};
 
 			colors-dark = {
-				alpha = 0.96;
+				alpha = 1;
 
-				foreground = "e5e5e5";
 				background = "101010";
-				
-				regular0 = "171717";
-				regular1 = "c08080";
-				regular2 = "9eae9a";
-				regular3 = "c2b18a";
-				regular4 = "91a9bd";
-				regular5 = "b09bbd";
-				regular6 = "91b4b4";
+				foreground = "e5e5e5";
+
+				regular0 = "101010";
+				regular1 = "c98f8f";
+				regular2 = "9dbfa7";
+				regular3 = "d4b782";
+				regular4 = "9db7d1";
+				regular5 = "b5a3c7";
+				regular6 = "9db7d1";
 				regular7 = "d4d4d4";
 
 
 				bright0 = "666666";
-				bright1 = "d69a9a";
-				bright2 = "b2c0ac";
-				bright3 = "d5c29b";
-				bright4 = "a4b9cc";
-				bright5 = "c2afd0";
-				bright6 = "a4c4c4";
+				bright1 = "d9a0a0";
+				bright2 = "a9cbaf";
+				bright3 = "dfc491";
+				bright4 = "a9c3dc";
+				bright5 = "c2b1d2";
+				bright6 = "a9c3dc";
 				bright7 = "ffffff";
+
+				cursor = "090909 eeeeee";
+
+				selection-foreground = "ffffff";
+				selection-background = "303030";
+				urls = "9db7d1";
+			};
+
+			cursor = {
+				style = "block";
 			};
 		};
 	};
