@@ -23,8 +23,8 @@ hl.config({
     decoration = {
         rounding = 2,
         rounding_power = 2,
-        active_opacity = 0.7,
-        inactive_opacity = 0.8,
+        active_opacity = 1,
+        inactive_opacity = 1,
 
         shadow = {
             enabled = false,
@@ -99,7 +99,7 @@ hl.animation({
     enabled = true,
     speed = 2,
     bezier = "linear",
-    style = "fade"
+    style = "slide"
 })
 
 -- Borders and fading
