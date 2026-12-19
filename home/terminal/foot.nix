@@ -6,7 +6,7 @@
 
     settings = {
       main = {
-        font = "JetBrainsMono Nerd Font:size=11";
+        font = "JetBrainsMono Nerd Font:size=10";
         pad = "12x10";
         dpi-aware = "yes";
       };
