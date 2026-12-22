@@ -130,5 +130,216 @@
       options.silent = true;
       options.desc = "Exit";
     }
+    {
+      mode = "n";
+      key = "<leader>dd";
+      action.__raw = ''
+        function()
+          vim.diagnostic.setqflist()
+          vim.cmd("copen")
+        end
+      '';
+      options.desc = "Diagnostics";
+    }
+    {
+      mode = "i";
+      key = "<Tab>";
+      action.__raw = ''
+        function()
+          return vim.fn.pumvisible() == 1 and "<C-n>" or "<Tab>"
+        end
+      '';
+      options.expr = true;
+      options.silent = true;
+      options.desc = "Next completion item";
+    }
+    {
+      mode = "i";
+      key = "<S-Tab>";
+      action.__raw = ''
+        function()
+          return vim.fn.pumvisible() == 1 and "<C-p>" or "<S-Tab>"
+        end
+      '';
+      options.expr = true;
+      options.silent = true;
+      options.desc = "Previous completion item";
+    }
+    {
+      mode = "i";
+      key = "<C-space>";
+      action.__raw = ''
+        function()
+          vim.lsp.completion.get()
+        end
+      '';
+      options.silent = true;
+      options.desc = "Trigger LSP completion";
+    }
+    {
+      mode = "i";
+      key = "<CR>";
+      action.__raw = ''
+        function()
+          if vim.fn.pumvisible() == 1 then
+            return "<C-y>"
+          else
+            return "<CR>"
+          end
+        end
+      '';
+      options.expr = true;
+      options.silent = true;
+      options.desc = "Select the completion item";
+    }
+    {
+      mode = [
+        "i"
+        "n"
+      ];
+      key = "<C-CR>";
+      action = "<Esc>o";
+      options.silent = true;
+      options.desc = "New line below";
+    }
+    {
+      mode = "n";
+      key = "<leader>e";
+      action.__raw = ''
+        function()
+          require("oil").toggle_float()
+        end
+      '';
+      options.desc = "File Explorer";
+    }
+    {
+      mode = "n";
+      key = "<leader>ll";
+      action.__raw = ''
+        function()
+          require("lint").try_lint()
+        end
+      '';
+      options.silent = true;
+      options.desc = "Run linter";
+    }
+
+    {
+      mode = "n";
+      key = "<leader>c";
+      action.__raw = ''
+        function()
+          require("mini.bufremove").delete(0)
+        end
+      '';
+      options.silent = true;
+      options.desc = "Close current buffer";
+    }
+    {
+      mode = "n";
+      key = "<leader>xx";
+      action.__raw = ''
+        function()
+          require("mini.extra").pickers.diagnostic()
+        end
+      '';
+      options.desc = "Mini Picker Diagnostics";
+    }
+    {
+      mode = "n";
+      key = "<leader>pk";
+      action.__raw = ''
+        function()
+          require("mini.extra").pickers.keymaps()
+        end
+      '';
+      options.desc = "Search keymaps";
+    }
+    {
+      mode = [
+        "n"
+        "x"
+        "o"
+      ];
+      key = "<leader>j";
+      action.__raw = ''
+        function()
+          local MiniJump2d = require("mini.jump2d")
+          MiniJump2d.start(MiniJump2d.builtin_opts.word_start)
+        end
+      '';
+      options.silent = true;
+      options.desc = "Jump to visible word";
+    }
+    {
+      mode = "n";
+      key = "<leader>ff";
+      action.__raw = ''
+        function()
+          require("mini.pick").builtin.files({
+            tool = "rg",
+            globs = { "!node_modules/**", "!dist/**", "!*.lock" },
+          })
+        end
+      '';
+      options.desc = "Mini File Picker";
+    }
+    {
+      mode = "n";
+      key = "<leader>fw";
+      action.__raw = ''
+        function()
+          require("mini.pick").builtin.grep({
+            pattern = vim.fn.expand("<cword>"),
+            tool = "rg",
+            globs = { "!node_modules/**", "!dist/**", "!*.lock" },
+          })
+        end
+      '';
+      options.desc = "Mini word search";
+    }
+    {
+      mode = "n";
+      key = "<leader>fh";
+      action.__raw = ''
+        function()
+          require("mini.pick").builtin.help()
+        end
+      '';
+      options.desc = "Mini help";
+    }
+    {
+      mode = "n";
+      key = "<leader>fb";
+      action.__raw = ''
+        function()
+          require("mini.pick").builtin.buffers()
+        end
+      '';
+      options.desc = "Search open buffers";
+    }
+    {
+      mode = "n";
+      key = "<leader>tw";
+      action.__raw = ''
+        function()
+          require("mini.trailspace").trim()
+        end
+      '';
+      options.silent = true;
+      options.desc = "Trim trailing whitespace";
+    }
+    {
+      mode = "n";
+      key = "<leader>tW";
+      action.__raw = ''
+        function()
+          require("mini.trailspace").trim_last_lines()
+        end
+      '';
+      options.silent = true;
+      options.desc = "Trim trailing empty lines";
+    }
+
   ];
 }

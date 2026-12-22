@@ -24,10 +24,10 @@
     };
 
     shellAliases = {
-      ls = "eza -l --icons";
-      lsa = "eza -la --icons";
-      ll = "eza -lah --icons --git";
-      la = "eza -A --icons";
+      ls = "eza -l --icons=always";
+      lsa = "eza -la --icons=always";
+      ll = "eza -lah --icons=always --git";
+      la = "eza -A --icons=always";
       ".." = "cd ..";
       "..." = "cd ../..";
       rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#nixos-btw";
