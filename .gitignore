@@ -1,0 +1,20 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Nix build artifacts
+result
+result-*
+
+# Local development artifacts
+.direnv/
+*.swp
+*.swo
+*~
+.DS_Store
