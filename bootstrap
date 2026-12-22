@@ -1,0 +1,10 @@
+TARGET="$HOME/.b14nk"
+REPO_DIR="$(pwd)"
+
+if [[ "$(realpath -m "$TARGET")" != "$(realpath "$REPO_DIR")" ]]; then
+  mkdir -p "$TARGET"
+  cp -a "$REPO_DIR/." "$TARGET/"
+fi
+
+sudo ln -sfn "$TARGET" /etc/nixos
+sudo nixos-rebuild switch --flake /etc/nixos#nixos-btw

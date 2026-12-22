@@ -1,4 +1,7 @@
 { ... }:
+let
+  theme = import ../theme;
+in
 {
   services.mako = {
     enable = true;
@@ -6,10 +9,10 @@
     settings = {
       font = "JetBrainsMono Nerd Font 10";
 
-      background-color = "#101010";
-      text-color = "#e5e5e5";
-      border-color = "#444444";
-      progress-color = "over #303030";
+      background-color = "#${theme.surface}";
+      text-color = "#${theme.text}";
+      border-color = "#${theme.border}";
+      progress-color = "over #${theme.surfaceSelected}";
 
       border-size = 1;
       border-radius = 3;
@@ -25,17 +28,17 @@
       layer = "overlay";
 
       "urgency=low" = {
-        border-color = "#666666";
+        border-color = "#${theme.textDisabled}";
         default-timeout = 3000;
       };
 
       "urgency=normal" = {
-        border-color = "#9db7d1";
+        border-color = "#${theme.info}";
         default-timeout = 5000;
       };
 
       "urgency=critical" = {
-        border-color = "#c98f8f";
+        border-color = "#${theme.error}";
         default-timeout = 0;
       };
     };

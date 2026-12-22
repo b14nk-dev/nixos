@@ -1,4 +1,7 @@
 { ... }:
+let
+  theme = import ../theme;
+in
 {
   programs.waybar = {
     enable = true;
@@ -76,8 +79,8 @@
       }
 
       window#waybar {
-          background: rgba(9, 9, 9, 0.96);
-          color: #e5e5e5;
+          background: #${theme.bg}f5;
+          color: #${theme.text};
       }
 
       /* Module spacing */
@@ -93,77 +96,77 @@
 
       /* Workspaces */
       #workspaces button {
-          color: #888888;
+          color: #${theme.textMuted};
           padding: 0 8px;
           background: transparent;
           transition: none;
       }
 
       #workspaces button.active {
-          color: #ffffff;
-          background: #303030;
+          color: #${theme.text};
+          background: #${theme.surfaceSelected};
       }
 
       #workspaces button:hover {
-          color: #e5e5e5;
-          background: #181818;
+          color: #${theme.text};
+          background: #${theme.surfaceElevated};
       }
 
       /* Window title */
       #window {
-          color: #888888;
+          color: #${theme.textMuted};
       }
 
       /* Clock */
       #clock {
-          color: #e5e5e5;
+          color: #${theme.text};
       }
 
       /* Network */
       #network {
-          color: #aaaaaa;
+          color: #${theme.textSecondary};
       }
 
       #network.disconnected {
-          color: #c98f8f;
+          color: #${theme.error};
       }
 
       /* Audio */
       #pulseaudio {
-          color: #aaaaaa;
+          color: #${theme.textSecondary};
       }
 
       #pulseaudio.muted {
-          color: #666666;
+          color: #${theme.textDisabled};
       }
 
       /* Battery */
       #battery {
-          color: #aaaaaa;
+          color: #${theme.textSecondary};
       }
 
       #battery.charging {
-          color: #9dbfa7;
+          color: #${theme.success};
       }
 
       #battery.warning {
-          color: #d4b782;
+          color: #${theme.warning};
       }
 
       #battery.critical {
-          color: #c98f8f;
+          color: #${theme.error};
       }
 
       /* Tooltips */
       tooltip {
-          background: #101010;
-          color: #e5e5e5;
-          border: 1px solid #444444;
+          background: #${theme.surface};
+          color: #${theme.text};
+          border: 1px solid #${theme.border};
       }
 
       tooltip label {
-          color: #e5e5e5;
+          color: #${theme.text};
       }
-            		'';
+    '';
   };
 }

@@ -1,5 +1,4 @@
 { pkgs, ... }:
-
 {
   programs.zsh = {
     enable = true;
@@ -32,8 +31,8 @@
       ".." = "cd ..";
       "..." = "cd ../..";
       rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#nixos-btw";
-      update = "nix flake update --flake /etx/nixos";
-      nconf = "cd ~/Projects/nixos";
+      update = "nix flake update --flake /etc/nixos";
+      nconf = "cd $HOME/.b14nk";
     };
 
     initContent = ''
@@ -48,7 +47,7 @@
 
       [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-      [[ ! -f ~/Projects/nixos/home/shell/functions.zsh ]] || source ~/Projects/nixos/home/shell/functions.zsh
+      source ${./functions.zsh}
     '';
   };
 }

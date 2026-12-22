@@ -1,4 +1,7 @@
 { ... }:
+let
+  theme = import ../theme;
+in
 {
   programs.hyprlock = {
     enable = true;
@@ -13,7 +16,7 @@
       background = [
         {
           monitor = "";
-          color = "rgb(090909)";
+          color = "rgb(${theme.bg})";
         }
       ];
       input-field = [
@@ -25,11 +28,11 @@
           dots_spacing = 0.3;
           dots_center = true;
 
-          outer_color = "rgb(444444)";
-          inner_color = "rgb(101010)";
-          font_color = "rgb(e5e5e5)";
-          check_color = "rgb(9dbfa7)";
-          fail_color = "rgb(c98f8f)";
+          outer_color = "rgb(${theme.border})";
+          inner_color = "rgb(${theme.surface})";
+          font_color = "rgb(${theme.text})";
+          check_color = "rgb(${theme.success})";
+          fail_color = "rgb(${theme.error})";
 
           placeholder_text = "Password";
           fail_text = "Authentication failed";
@@ -45,7 +48,7 @@
         {
           monitor = "";
           text = "cmd[update:1000] date +'%A, %d %B %Y'";
-          color = "rgb(e5e5e5)";
+          color = "rgb(${theme.text})";
           font_size = 16;
           font_family = "JetBrainsMono Nerd Font";
           position = "0, 100";
@@ -55,7 +58,7 @@
         {
           monitor = "";
           text = "cmd[update:1000] date +'%H:%M:%S'";
-          color = "rgb(ffffff)";
+          color = "rgb(${theme.focus})";
           font_size = 48;
           font_family = "JetBrainsMono Nerd Font";
           position = "0, 40";

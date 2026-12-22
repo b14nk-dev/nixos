@@ -1,4 +1,7 @@
 { ... }:
+let
+  theme = import ../theme;
+in
 {
   programs.fuzzel = {
     enable = true;
@@ -14,13 +17,13 @@
       };
 
       colors = {
-        background = "101010f2";
-        text = "e5e5e5ff";
-        match = "d4d4d4ff";
-        selection = "303030ff";
-        selection-text = "ffffffff";
-        selection-match = "ffffffff";
-        border = "444444ff";
+        background = "${theme.surface}f2";
+        text = "${theme.text}ff";
+        match = "${theme.textSecondary}ff";
+        selection = "${theme.surfaceSelected}ff";
+        selection-text = "${theme.selectionFg}ff";
+        selection-match = "${theme.selectionFg}ff";
+        border = "${theme.border}ff";
       };
 
       border = {
