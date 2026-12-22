@@ -33,7 +33,7 @@
       "..." = "cd ../..";
       rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#nixos-btw";
       update = "nix flake update --flake /etx/nixos";
-      nconf = "cd /etc/nixos";
+      nconf = "cd ~/Projects/nixos";
     };
 
     initContent = ''
