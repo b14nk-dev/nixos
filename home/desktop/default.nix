@@ -10,5 +10,6 @@
     ./hypridle.nix
     ./utilites.nix
     ./hyprland
+    ./gtk.nix
   ];
 }

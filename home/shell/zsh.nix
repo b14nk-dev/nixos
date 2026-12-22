@@ -31,9 +31,9 @@
       la = "ls -A";
       ".." = "cd ..";
       "..." = "cd ../..";
-      rebuild = "sudo nixos-rebuild switch --flake ~/Projects/nixos#nixos-btw";
-      update = "nix flake update --flake ~/Projects/nixos";
-      nconf = "cd ~/Projects/nixos";
+      rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#nixos-btw";
+      update = "nix flake update --flake /etx/nixos";
+      nconf = "cd /etc/nixos";
     };
 
     initContent = ''

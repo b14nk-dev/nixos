@@ -1,0 +1,31 @@
+:root {
+  /* Backgrounds */
+  --background: #090909;
+  --surface: #101010;
+  --surface-elevated: #181818;
+  --surface-selected: #303030;
+
+  /* Text */
+  --primary: #e5e5e5;
+  --secondary: #aaaaaa;
+  --muted: #888888;
+  --disabled: #666666;
+
+  /* Borders */
+  --border: #444444;
+  --border-subtle: #303030;
+
+  /* Interaction */
+  --focus: #ffffff;
+  --selection-bg: #303030;
+  --selection-fg: #ffffff;
+
+  /* Semantic colors */
+  --error: #c98f8f;
+  --success: #9dbfa7;
+  --warning: #d4b782;
+  --info: #9db7d1;
+
+  /* Additional accent */
+  --purple: #b5a3c7;
+}

@@ -22,6 +22,7 @@ vim.api.nvim_create_autocmd("FileType", {
 		"yaml",
 		"yaml.docker-compose",
 		"nix",
+		"rust",
 	},
 	callback = function(args)
 		pcall(vim.treesitter.start, args.buf)
