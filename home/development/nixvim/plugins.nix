@@ -1,0 +1,47 @@
+{ pkgs, ... }:
+{
+  programs.nixvim.extraPlugins = with pkgs.vimPlugins; [
+    mini-ai
+    mini-align
+    mini-bracketed
+    mini-bufremove
+    mini-clue
+    mini-cmdline
+    mini-comment
+    mini-diff
+    mini-extra
+    mini-hipatterns
+    mini-icons
+    mini-indentscope
+    mini-jump2d
+    mini-move
+    mini-notify
+    mini-pairs
+    mini-pick
+    mini-splitjoin
+    mini-surround
+    mini-trailspace
+    oil-nvim
+    nvim-lint
+    (nvim-treesitter.withPlugins (p: [
+      p.bash
+      p.css
+      p.dockerfile
+      p.html
+      p.javascript
+      p.json
+      p.lua
+      p.markdown
+      p.python
+      p.query
+      p.toml
+      p.tsx
+      p.typescript
+      p.vim
+      p.vimdoc
+      p.yaml
+      p.nix
+      p.rust
+    ]))
+  ];
+}

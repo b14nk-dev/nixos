@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ./neovim.nix
     ./packages.nix
+    ./nixvim
   ];
 }

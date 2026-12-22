@@ -12,6 +12,9 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixvim = {
+      url = "github:nix-community/nixvim";
+    };
   };
 
   outputs =
@@ -19,6 +22,7 @@
       self,
       nixpkgs,
       home-manager,
+      nixvim,
       rust-overlay,
       ...
     }:
@@ -36,7 +40,12 @@
 
               backupFileExtension = "backup";
 
-              users.b14nk = import ./home/b14nk.nix;
+              users.b14nk = {
+                imports = [
+                  nixvim.homeModules.nixvim
+                  ./home/b14nk.nix
+                ];
+              };
             };
           }
         ];

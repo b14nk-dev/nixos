@@ -1,0 +1,34 @@
+{ pkgs, ... }:
+{
+  programs.nixvim.extraPackages = with pkgs; [
+    lua-language-server
+    bash-language-server
+    vscode-langservers-extracted
+    dockerfile-language-server
+    harper
+    marksman
+    pyright
+    tailwindcss-language-server
+    taplo
+    typescript-language-server
+    yaml-language-server
+    angular-language-server
+    stylua
+    prettier
+    ruff
+    shfmt
+    eslint
+    eslint_d
+    htmlhint
+    stylelint
+    hadolint
+    yamllint
+    markdownlint-cli2
+    shellcheck
+    luaPackages.luacheck
+    nil
+    nixfmt
+    statix
+    deadnix
+  ];
+}
