@@ -1,4 +1,4 @@
-{ ... }:
+{ config, pkgs, ... }:
 let
   theme = import ../theme;
 in
@@ -42,5 +42,22 @@ in
         default-timeout = 0;
       };
     };
+  };
+
+  systemd.user.services.mako = {
+    Unit = {
+      Description = "Mako notification daemon";
+      PartOf = [ config.wayland.systemd.target ];
+      After = [ config.wayland.systemd.target ];
+      ConditionEnvironment = "WAYLAND_DISPLAY";
+    };
+    Service = {
+      Type = "dbus";
+      BusName = "org.freedesktop.Notifications";
+      ExecStart = "${pkgs.mako}/bin/mako";
+      ExecReload = "${pkgs.mako}/bin/makoctl reload";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ config.wayland.systemd.target ];
   };
 }

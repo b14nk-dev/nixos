@@ -1,6 +1,0 @@
-require("keybindings")
-require("appearance")
-require("autostart")
-require("input")
-require("windowrules")
-require("monitor")
