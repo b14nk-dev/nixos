@@ -6,10 +6,14 @@
   config,
   lib,
   pkgs,
+  rust-overlay,
   ...
 }:
 
 {
+
+  nixpkgs.overlays = [ rust-overlay.overlays.default ];
+
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
@@ -77,6 +81,8 @@
     dates = [ "weekly" ];
   };
 
+  nix.settings.auto-optimise-store = true;
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.b14nk = {
     isNormalUser = true;
@@ -114,37 +120,12 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    vim
     wget
     git
     curl
-    ripgrep
-    fd
-    jq
-    tree
-    unzip
-    zip
-    btop
-    fastfetch
     pciutils
     usbutils
-    brave-origin
-    foot
-    fuzzel
-    waybar
-    thunar
-    mako
-    hyprlock
-    hypridle
-    hyprpicker
-    hyprpolkitagent
-    grim
-    slurp
-    wl-clipboard
-    brightnessctl
-    playerctl
-    github-cli
-    bubblewrap
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

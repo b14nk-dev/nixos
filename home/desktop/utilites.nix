@@ -10,5 +10,7 @@
     brightnessctl
     playerctl
     libnotify
+    brave-origin
+    hyprpolkitagent
   ];
 }
