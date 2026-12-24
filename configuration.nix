@@ -9,7 +9,33 @@
   rust-overlay,
   ...
 }:
+let
+  theme = import ./home/theme/default.nix;
+  tuigreetConfig = pkgs.writeText "tuigreet-config.toml" ''
+    [display]
+    show_time = true
 
+    [remember]
+    username = true
+    user_session = true
+
+    [session]
+    sessions_dirs = [ "/run/current-system/sw/share/wayland-sessions" ]
+    command = "uwsm start -e -D Hyprland hyprland.desktop"
+
+    [theme]
+    border = "#${theme.border}"
+    text = "#${theme.text}"
+    time = "#${theme.info}"
+    container = "#${theme.surface}"
+    title = "#${theme.purple}"
+    greet = "#${theme.success}"
+    prompt = "#${theme.info}"
+    input = "#${theme.focus}"
+    action = "#${theme.textSecondary}"
+    button = "#${theme.error}"
+  '';
+in
 {
 
   nixpkgs.overlays = [ rust-overlay.overlays.default ];
@@ -24,6 +50,17 @@
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+
+  services.greetd = {
+    enable = true;
+    useTextGreeter = true;
+
+    settings.default_session = {
+      command = "${pkgs.tuigreet}/bin/tuigreet --config ${tuigreetConfig}";
+      user = "greeter";
+    };
+
+  };
 
   networking.hostName = "nixos-btw"; # Define your hostname.
 
