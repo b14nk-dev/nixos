@@ -24,10 +24,12 @@
     };
 
     shellAliases = {
+      cat = "bat";
       ls = "eza -l --icons=always";
       lsa = "eza -la --icons=always";
       ll = "eza -lah --icons=always --git";
       la = "eza -A --icons=always";
+      btop = "btop --force-utf";
       ".." = "cd ..";
       "..." = "cd ../..";
       rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#nixos-btw";
@@ -39,7 +41,9 @@
       setopt AUTO_CD
       setopt INTERACTIVE_COMMENTS
 
-      export PATH="$HOME/.codex/packages/standalone/releases/0.179.0-x86_64-unknown-linux-musl/bin:$PATH"
+      export NVM_DIR="$HOME/.nvm"
+      [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
+      [[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
 
       [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 

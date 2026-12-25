@@ -13,5 +13,6 @@
     ./mise.nix
     ./delta.nix
     ./lazygit.nix
+    ./tmux.nix
   ];
 }

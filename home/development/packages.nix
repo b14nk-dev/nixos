@@ -13,5 +13,14 @@
       extensions = [ "rust-src" ];
     })
     rust-analyzer
+    deadnix
+    hyperfine
+    just
+    nil
+    nixfmt
+    shfmt
+    shellcheck
+    statix
+    watchexec
   ];
 }

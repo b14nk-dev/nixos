@@ -1,5 +1,6 @@
 {
-  description = "Personal NixOS configuration";
+  description = "Lean, modular NixOS TUI development system";
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -12,8 +13,12 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixvim = {
-      url = "github:nix-community/nixvim";
+
+    nixvim.url = "github:nix-community/nixvim";
+
+    claude-desktop = {
+      url = "github:danielbodart/claude-desktop";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -23,12 +28,26 @@
       nixpkgs,
       home-manager,
       nixvim,
+      claude-desktop,
       rust-overlay,
       ...
     }:
+    let
+      system = "x86_64-linux";
+      pkgs = import nixpkgs {
+        inherit system;
+        overlays = [ rust-overlay.overlays.default ];
+      };
+      devTools = with pkgs; [
+        nixfmt
+        statix
+        deadnix
+        nil
+      ];
+    in
     {
       nixosConfigurations.nixos-btw = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+        inherit system;
         specialArgs = { inherit rust-overlay; };
         modules = [
           ./configuration.nix
@@ -37,18 +56,20 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-
+              extraSpecialArgs = { inherit claude-desktop; };
               backupFileExtension = "backup";
-
-              users.b14nk = {
-                imports = [
-                  nixvim.homeModules.nixvim
-                  ./home/b14nk.nix
-                ];
-              };
+              users.b14nk.imports = [
+                nixvim.homeModules.nixvim
+                ./home/b14nk.nix
+              ];
             };
           }
         ];
       };
+
+      formatter.${system} = pkgs.nixfmt;
+      devShells.${system}.default = pkgs.mkShell { packages = devTools; };
+      checks.${system}.nixos-btw =
+        self.nixosConfigurations.nixos-btw.config.system.build.toplevel;
     };
 }

@@ -2,7 +2,7 @@
 {
   imports = [
     ./options.nix
-    ./keymaps.nix
+    ./keymaps
     ./packages.nix
     ./lua-configs.nix
     ./treesitter.nix
@@ -11,7 +11,7 @@
     ./oil.nix
     ./lint.nix
     ./mini
-    ./colorscheme.nix
+    ./colorscheme
     ./filetype.nix
     ./formatting.nix
     ./statusline.nix

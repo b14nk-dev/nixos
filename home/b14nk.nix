@@ -18,10 +18,14 @@
   home.sessionPath = [
     "$HOME/.local/bin"
   ];
-  home.sessionVariables = {
+
+  systemd.user.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     QT_QPA_PLATFORM = "wayland;xcb";
     QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
     MOZ_ENABLE_WAYLAND = "1";
+    XCURSOR_THEME = "Bibata-Modern-Classic";
+    XCURSOR_SIZE = "24";
   };
+
 }

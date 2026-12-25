@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "claude-desktop": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797984152,
+        "narHash": "sha256-MCHSelfN5KLMWZZFOIEWrwHF3UMEQd6G/qFh8AlWHjQ=",
+        "owner": "danielbodart",
+        "repo": "claude-desktop",
+        "rev": "0fd0a3dfebf8c433ad89f5529d83d9982eb1e8b1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "danielbodart",
+        "repo": "claude-desktop",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -96,6 +116,7 @@
     },
     "root": {
       "inputs": {
+        "claude-desktop": "claude-desktop",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",

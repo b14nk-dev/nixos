@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ./foot.nix
+    ./st.nix
     ./yazi.nix
   ];
 }

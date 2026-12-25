@@ -13,7 +13,7 @@ in
       line-numbers = true;
       hyperlinks = true;
       side-by-side = false;
-      syntax-theme = "Monokai Extended";
+      syntax-theme = "ansi";
 
       decorations = {
         commit-decoration-style = "bold #${theme.text}";

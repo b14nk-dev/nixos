@@ -1,0 +1,29 @@
+Drop KEY_UNKNOWN events from input devices.
+
+Some laptop extra-button devices (e.g. "Ideapad extra buttons") answer
+the LED write done by layer_indicator with KEY_UNKNOWN. Since keyd 2.6.0
+such devices match the * wildcard, and the event interrupts pending
+overloads (Caps Lock tap/hold stops working). KEY_UNKNOWN is never a
+deliberate keypress, so drop it.
+
+diff --git a/src/device.c b/src/device.c
+--- a/src/device.c
++++ b/src/device.c
+@@ -510,6 +510,17 @@ struct device_event *device_read_event(struct device *dev)
+ 		if (ev.value == 2)
+ 			return NULL;
+ 
++		/*
++		 * KEY_UNKNOWN is what drivers report for scancodes they cannot
++		 * map. Some laptop "extra buttons" devices, which keyd now treats
++		 * as keyboards because of their media keys, emit it in response
++		 * to the LED write done by layer_indicator. It never corresponds
++		 * to a deliberate keypress, but it interrupts pending overloads
++		 * (e.g. capslock = overload(layer, esc) then breaks), so drop it.
++		 */
++		if (ev.code == KEY_UNKNOWN)
++			return NULL;
++
+ 		if (ev.code >= 256) {
+ 			switch (ev.code) {
+ 				/*

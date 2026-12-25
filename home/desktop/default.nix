@@ -2,14 +2,14 @@
 
 {
   imports = [
-    ./fuzzel.nix
-    ./waybar.nix
-    ./mako.nix
+    ./quickshell.nix
+    ./browsers
     ./thunar.nix
-    ./hyprlock.nix
-    ./hypridle.nix
-    ./utilites.nix
-    ./hyprland
+    ./packages.nix
     ./gtk.nix
   ];
+  xdg.dataFile."wallpapers" = {
+    source = ../../wallpapers;
+    recursive = true;
+  };
 }

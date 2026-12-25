@@ -1,8 +1,7 @@
 { pkgs, ... }:
-let
-  theme = import ../theme;
-in
 {
+  imports = [ ./yazi-theme.nix ];
+
   programs.yazi = {
     enable = true;
     enableZshIntegration = true;
@@ -31,59 +30,6 @@ in
         sort_reverse = false;
         show_symlink = true;
       };
-    };
-    theme = {
-      filetype.rules = [
-        {
-          mime = "image/*";
-          fg = "#${theme.purple}";
-        }
-        {
-          mime = "{audio,video}/*";
-          fg = "#${theme.warning}";
-        }
-        {
-          mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,tar-gz}";
-          fg = "#${theme.error}";
-        }
-        {
-          mime = "application/{pdf,doc,ppt,xls}";
-          fg = "#${theme.success}";
-        }
-
-        {
-          url = "**/*.nix";
-          fg = "#${theme.info}";
-        }
-        {
-          url = "**/*.lua";
-          fg = "#${theme.info}";
-        }
-        {
-          url = "**/*.rs";
-          fg = "#${theme.success}";
-        }
-        {
-          url = "**/*.py";
-          fg = "#${theme.success}";
-        }
-        {
-          url = "**/*.js";
-          fg = "#${theme.success}";
-        }
-        {
-          url = "**/*.ts";
-          fg = "#${theme.success}";
-        }
-        {
-          url = "**/*.tsx";
-          fg = "#${theme.success}";
-        }
-        {
-          url = "**/*.md";
-          fg = "#${theme.textSecondary}";
-        }
-      ];
     };
   };
 }

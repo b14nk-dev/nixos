@@ -1,18 +1,18 @@
 { pkgs, ... }:
 {
-	home.packages = with pkgs; [
-		thunar
-		thunar-volman
-		tumbler
-		file-roller
-	];
+  home.packages = with pkgs; [
+    thunar
+    thunar-volman
+    tumbler
+    file-roller
+  ];
 
-	xdg.mimeApps = {
-		enable = true;
+  xdg.mimeApps = {
+    enable = true;
 
-		defaultApplications = {
-			"inode/directory" = "thunar.desktop";
-			"application/x-directory" = "thunar.desktop";
-		};
-	};
+    defaultApplications = {
+      "inode/directory" = "thunar.desktop";
+      "application/x-directory" = "thunar.desktop";
+    };
+  };
 }

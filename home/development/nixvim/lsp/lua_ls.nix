@@ -31,7 +31,6 @@
           library = [
             { __raw = "vim.env.VIMRUNTIME"; }
             { __raw = ''vim.fn.stdpath("config")''; }
-            "/run/current-system/sw/share/hypr/stubs"
           ];
           checkThirdParty = false;
         };

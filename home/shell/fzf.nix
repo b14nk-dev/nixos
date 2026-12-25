@@ -16,11 +16,11 @@ in
     ];
     colors = {
       fg = "#${theme.text}";
-      bg = "#${theme.surface}";
+      bg = "#${theme.bg}";
       hl = "#${theme.info}";
 
-      "fg+" = "#${theme.focus}";
-      "bg+" = "#${theme.surfaceSelected}";
+      "fg+" = "#${theme.selectionFg}";
+      "bg+" = "#${theme.selectionBg}";
       "hl+" = "#${theme.info}";
 
       info = "#${theme.warning}";

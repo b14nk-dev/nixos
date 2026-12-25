@@ -1,10 +1,51 @@
-TARGET="$HOME/.b14nk"
-REPO_DIR="$(pwd)"
+#!/usr/bin/env bash
+set -euo pipefail
 
-if [[ "$(realpath -m "$TARGET")" != "$(realpath "$REPO_DIR")" ]]; then
-  mkdir -p "$TARGET"
-  cp -a "$REPO_DIR/." "$TARGET/"
+if [[ "$(id -u)" -eq 0 ]]; then
+  echo "Run bootstrap as b14nk, not root; sudo is used internally." >&2
+  exit 1
 fi
 
-sudo ln -sfn "$TARGET" /etc/nixos
-sudo nixos-rebuild switch --flake /etc/nixos#nixos-btw
+DEST="$HOME/.b14nk"
+SRC="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+NIX_CONFIG="experimental-features = nix-command flakes"
+
+if [[ "$(realpath -m "$DEST")" != "$SRC" ]]; then
+  echo "Copying repository to $DEST"
+  mkdir -p "$DEST"
+  cp -a "$SRC/." "$DEST/"
+fi
+
+if [[ -d /etc/nixos && ! -L /etc/nixos ]]; then
+  if [[ -f /etc/nixos/hardware-configuration.nix ]]; then
+    cp /etc/nixos/hardware-configuration.nix "$DEST/hardware-configuration.nix"
+  fi
+  backup="/etc/nixos.backup-$(date +%Y%m%d-%H%M%S)"
+  echo "Backing up old /etc/nixos to $backup"
+  sudo mv /etc/nixos "$backup"
+fi
+
+echo "Linking /etc/nixos -> $DEST"
+sudo ln -sfn "$DEST" /etc/nixos
+
+echo "Building and activating nixos-btw..."
+sudo env NIX_CONFIG="$NIX_CONFIG" \
+  nixos-rebuild switch --flake "/etc/nixos#nixos-btw"
+
+if ! sudo passwd -S b14nk 2>/dev/null | awk '$2 == "P" { ok = 1 } END { exit !ok }'; then
+  echo "Set a password for b14nk (needed for login):"
+  sudo passwd b14nk
+fi
+
+echo
+echo "Bootstrap complete. Config lives in $DEST."
+echo "Update later with: nix flake update --flake /etc/nixos && rebuild"
+
+if [[ "${1:-}" == "--no-reboot" ]]; then
+  exit 0
+fi
+
+read -r -p "Reboot now? [Y/n] " reply
+if [[ ! "$reply" =~ ^[Nn]$ ]]; then
+  sudo reboot
+fi

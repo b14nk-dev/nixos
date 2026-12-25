@@ -1,44 +1,58 @@
 {
-  bg = "090909";
-  surface = "101010";
-  surfaceElevated = "181818";
-  surfaceSelected = "303030";
+  # System 6 base palette from caio2203/.dotfile with colour indications.
+  bg = "000000";
+  fg = "e6e6e6";
+  dim = "8a8a8a";
+  line = "4a4a4a";
+  shadow = "505050";
+  accent = "e6e6e6";
+  crit = "ff5f5f";
 
-  text = "e5e5e5";
-  textSecondary = "aaaaaa";
-  textMuted = "888888";
-  textDisabled = "666666";
+  # Semantic aliases shared by every module.
+  surface = "000000";
+  surfaceElevated = "1a1a1a";
+  surfaceSelected = "e6e6e6";
+  text = "e6e6e6";
+  textSecondary = "8a8a8a";
+  textMuted = "6a6a6a";
+  textDisabled = "4a4a4a";
+  border = "4a4a4a";
+  borderSubtle = "4a4a4a";
+  borderActive = "e6e6e6";
+  focus = "e6e6e6";
+  selectionBg = "e6e6e6";
+  selectionFg = "000000";
+  error = "ff5f5f";
+  success = "7fca8a";
+  warning = "e6c875";
+  info = "6fa8dc";
+  purple = "b58fd6";
 
-  border = "444444";
-  borderSubtle = "303030";
-
-  focus = "ffffff";
-  selectionBg = "303030";
-  selectionFg = "ffffff";
-
-  error = "c98f8f";
-  success = "9dbfa7";
-  warning = "d4b782";
-  info = "9db7d1";
-  purple = "b5a3c7";
+  fonts = {
+    ui = "DotMatrix Sans";
+    mono = "DotMatrix Mono";
+    code = "DotMatrix Code";
+    terminal = "DotMatrix Mono";
+    fallback = "Hack Nerd Font";
+  };
 
   ansi = {
-    black = "181818";
-    red = "c98f8f";
-    green = "9dbfa7";
-    yellow = "d4b782";
-    blue = "9db7d1";
-    magenta = "b5a3c7";
-    cyan = "9db7d1";
-    white = "d4d4d4";
+    black = "1a1a1a";
+    red = "ff5f5f";
+    green = "7fca8a";
+    yellow = "e6c875";
+    blue = "6fa8dc";
+    magenta = "b58fd6";
+    cyan = "7ec8c8";
+    white = "c0c0c0";
 
-    brightBlack = "555555";
-    brightRed = "d9a0a0";
-    brightGreen = "a9cbaf";
-    brightYellow = "dfc491";
-    brightBlue = "a9c3dc";
-    brightMagenta = "c2b1d2";
-    brightCyan = "a9c3dc";
-    brightWhite = "ffffff";
+    brightBlack = "6a6a6a";
+    brightRed = "ff8787";
+    brightGreen = "9fe0a8";
+    brightYellow = "f2dc96";
+    brightBlue = "8fbfea";
+    brightMagenta = "c9aae4";
+    brightCyan = "9adada";
+    brightWhite = "e6e6e6";
   };
 }

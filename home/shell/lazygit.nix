@@ -10,16 +10,16 @@ in
     settings = {
       gui.theme = {
         activeBorderColor = [
-          "#${theme.text}"
+          "#${theme.accent}"
           "bold"
         ];
         inactiveBorderColor = [ "#${theme.border}" ];
         optionsTextColor = [ "#${theme.info}" ];
-        selectedLineBgColor = [ "#${theme.surfaceSelected}" ];
-        selectedRangeBgColor = [ "#${theme.surfaceSelected}" ];
+        selectedLineBgColor = [ "#${theme.surfaceElevated}" ];
+        selectedRangeBgColor = [ "#${theme.surfaceElevated}" ];
         cherryPickedCommitBgColor = [ "#${theme.surfaceElevated}" ];
-        cherryPickedCommitFgColor = [ "#${theme.info}" ];
-        unstagedChangesColor = [ "#${theme.error}" ];
+        cherryPickedCommitFgColor = [ "#${theme.accent}" ];
+        unstagedChangesColor = [ "#${theme.crit}" ];
         defaultFgColor = [ "#${theme.text}" ];
       };
     };

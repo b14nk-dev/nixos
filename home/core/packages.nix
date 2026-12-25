@@ -1,8 +1,10 @@
 { pkgs, ... }:
+let
+  theme = import ../theme;
+in
 
 {
   home.packages = with pkgs; [
-    nerd-fonts.jetbrains-mono
     pavucontrol
     opencode
 
@@ -19,4 +21,8 @@
   ];
 
   fonts.fontconfig.enable = true;
+  fonts.fontconfig.defaultFonts = {
+    monospace = [ theme.fonts.mono theme.fonts.fallback ];
+    sansSerif = [ theme.fonts.ui theme.fonts.fallback ];
+  };
 }
