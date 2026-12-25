@@ -22,7 +22,8 @@ final: prev:
     if [ "''${ST_CWD_KEEP:-0}" != 1 ] && [ -d "$state_dir" ]; then
       while read -r _ marker; do
         pid="''${marker##*/}"
-        case "$pid" in *[!0-9]*|''') continue ;; esac
+        [ -n "$pid" ] || continue
+        case "$pid" in *[!0-9]*) continue ;; esac
         kill -0 "$pid" 2>/dev/null || continue
         IFS= read -r candidate < "$marker" || continue
         if [ -d "$candidate" ]; then
@@ -33,6 +34,6 @@ final: prev:
         -printf '%T@ %p\n' | sort -rn)
     fi
     [ -z "$target" ] || cd -- "$target" || exit
-    exec ''${final.st-dotmatrix}/bin/st "$@"
+    exec ${final.st-dotmatrix}/bin/st "$@"
   '';
 }

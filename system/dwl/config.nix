@@ -43,14 +43,18 @@ in
     "${bins.st}", "-c", "quake-terminal", "-g", "120x28+0+0", NULL
   };
 
-  static const char *client_get_appid(Client *c);
-
   static void togglequake(const Arg *arg) {
     Client *c;
     if (!selmon)
       return;
     wl_list_for_each(c, &clients, link) {
-      const char *appid = client_get_appid(c);
+      const char *appid;
+#ifdef XWAYLAND
+      if (c->type != XDGShell)
+        appid = c->surface.xwayland->class;
+      else
+#endif
+        appid = c->surface.xdg->toplevel->app_id;
       if (!appid || !strstr(appid, "quake-terminal"))
         continue;
       if (VISIBLEON(c, c->mon)) {
